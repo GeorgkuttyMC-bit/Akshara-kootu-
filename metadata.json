@@ -1,0 +1,6 @@
+{
+  "name": "അക്ഷരക്കൂട് — Aksharakoodu",
+  "description": "Playful Kerala SCERT Class 1 Malayalam learning companion for 6-year-olds with illustrated stories, tappable picture scenes, letter tracing, and word games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
