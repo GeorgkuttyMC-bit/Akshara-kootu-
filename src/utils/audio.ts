@@ -3,16 +3,26 @@
 let cachedVoices: SpeechSynthesisVoice[] = [];
 
 function refreshVoices(): SpeechSynthesisVoice[] {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
-  cachedVoices = window.speechSynthesis.getVoices();
-  return cachedVoices;
+  try {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) {
+      return [];
+    }
+    cachedVoices = window.speechSynthesis.getVoices();
+    return cachedVoices;
+  } catch {
+    return [];
+  }
 }
 
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  refreshVoices();
-  window.speechSynthesis.onvoiceschanged = () => {
+try {
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
     refreshVoices();
-  };
+    window.speechSynthesis.onvoiceschanged = () => {
+      refreshVoices();
+    };
+  }
+} catch {
+  // Ignore speechSynthesis access errors in restricted environments
 }
 
 export function hasMalayalamVoice(): boolean {
