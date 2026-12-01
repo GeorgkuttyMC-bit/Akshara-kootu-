@@ -153,7 +153,7 @@ export function StoryReader({
         </div>
 
         {/* Interactive Story Selector */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="tablist" aria-label="Choose a Class 1 story">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" role="tablist" aria-label="Choose a Class 1 story">
           {STORIES.map((item) => {
             const active = item.id === story.id;
             const done = completedStories.includes(item.id);

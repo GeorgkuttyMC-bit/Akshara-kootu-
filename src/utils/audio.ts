@@ -1,4 +1,6 @@
-// Browser Malayalam Speech Synthesis (ml-IN) & gentle Web Audio API sound effects
+// Browser Multi-Language Speech Synthesis (ml-IN, en-IN, hi-IN) & gentle Web Audio API sound effects
+
+export type SpeechLang = 'ml-IN' | 'en-IN' | 'hi-IN';
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
 
@@ -25,20 +27,72 @@ try {
   // Ignore speechSynthesis access errors in restricted environments
 }
 
-export function hasMalayalamVoice(): boolean {
+function findBestVoice(lang: SpeechLang): SpeechSynthesisVoice | undefined {
   const voices = cachedVoices.length > 0 ? cachedVoices : refreshVoices();
-  return voices.some((v) => v.lang && v.lang.toLowerCase().startsWith('ml'));
+  const exact = voices.find((v) => v.lang && v.lang.toLowerCase() === lang.toLowerCase());
+  if (exact) return exact;
+  const prefix = lang.split('-')[0].toLowerCase();
+  return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+}
+
+export function hasVoiceForLang(lang: SpeechLang): boolean {
+  return Boolean(findBestVoice(lang));
+}
+
+export function getVoiceNameForLang(lang: SpeechLang): string | null {
+  const voice = findBestVoice(lang);
+  return voice ? `${voice.name} (${voice.lang})` : null;
+}
+
+export function hasMalayalamVoice(): boolean {
+  return hasVoiceForLang('ml-IN');
 }
 
 export function getMalayalamVoiceName(): string | null {
-  const voices = cachedVoices.length > 0 ? cachedVoices : refreshVoices();
-  const ml = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ml'));
-  return ml ? `${ml.name} (${ml.lang})` : null;
+  return getVoiceNameForLang('ml-IN');
 }
 
 export function stopSpeaking(): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
+  try {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+  } catch {
+    // ignore
+  }
+}
+
+export function speakText(
+  text: string,
+  lang: SpeechLang = 'ml-IN',
+  rate = 0.82,
+  onStart?: () => void,
+  onEnd?: () => void
+): void {
+  try {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      onEnd?.();
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = rate;
+    utter.pitch = 1.05;
+
+    const voice = findBestVoice(lang);
+    if (voice) {
+      utter.voice = voice;
+    }
+
+    utter.onstart = () => onStart?.();
+    utter.onend = () => onEnd?.();
+    utter.onerror = () => onEnd?.();
+
+    window.speechSynthesis.speak(utter);
+  } catch {
+    onEnd?.();
+  }
 }
 
 export function speakMalayalam(
@@ -47,28 +101,7 @@ export function speakMalayalam(
   onStart?: () => void,
   onEnd?: () => void
 ): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    onEnd?.();
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'ml-IN';
-  utter.rate = rate;
-  utter.pitch = 1.05;
-
-  const voices = cachedVoices.length > 0 ? cachedVoices : refreshVoices();
-  const mlVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ml'));
-  if (mlVoice) {
-    utter.voice = mlVoice;
-  }
-
-  utter.onstart = () => onStart?.();
-  utter.onend = () => onEnd?.();
-  utter.onerror = () => onEnd?.();
-
-  window.speechSynthesis.speak(utter);
+  speakText(text, 'ml-IN', rate, onStart, onEnd);
 }
 
 // Gentle Web Audio API chimes (kid-friendly wooden marimba feel)
@@ -76,7 +109,9 @@ let audioCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
-  const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  const Ctx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
   if (!Ctx) return null;
   if (!audioCtx) {
     audioCtx = new Ctx();
@@ -105,10 +140,12 @@ function playTone(freq: number, startTime: number, duration: number, volume = 0.
   osc.stop(startTime + duration + 0.02);
 }
 
-export function playTapChime(): void {
+export function playTapChime(pitchStep = 0): void {
   const ctx = getAudioContext();
   if (!ctx) return;
-  playTone(587.33, ctx.currentTime, 0.12, 0.1); // D5 soft wooden tap
+  const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5];
+  const freq = scale[Math.abs(pitchStep) % scale.length];
+  playTone(freq, ctx.currentTime, 0.12, 0.1);
 }
 
 export function playSuccessMelody(): void {
@@ -128,7 +165,7 @@ export function playTryAgainTone(): void {
   playTone(311.13, now + 0.12, 0.18, 0.09); // Eb4 gentle soft step down
 }
 
-// Gentle monsoon rain ambient synthesizer for the Rain Rhyme story
+// Gentle monsoon rain ambient synthesizer for rain rhymes
 let rainNode: AudioBufferSourceNode | null = null;
 let rainGain: GainNode | null = null;
 

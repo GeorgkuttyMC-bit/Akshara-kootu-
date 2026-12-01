@@ -42,7 +42,7 @@ export function HomeHub({
         <div className="lg:col-span-5 flex flex-col justify-between gap-6">
           <div className="space-y-4">
             <p className="text-sm font-semibold text-[#546358] font-ui">
-              കേരളപാഠാവലി · ക്ലാസ് 1{showEnglishHelper ? ' · Class 1 Malayalam' : ''}
+              സമഗ്ര KITE കേരളം · കേരളപാഠാവലി ക്ലാസ് 1{showEnglishHelper ? ' · SCERT Class 1 Malayalam' : ''}
             </p>
             <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold leading-[1.22] text-[#142018] text-balance">
               കളിച്ചും കേട്ടും മലയാളം പഠിക്കാം
@@ -160,11 +160,11 @@ export function HomeHub({
                 <BookOpen className="w-5 h-5 text-[#15803D] shrink-0" />
               </div>
               <p className="text-[15px] text-[#4C5A50]">
-                കൂട് എവിടെ, വീടിനുള്ളിൽ, വീട്ടുകാർ, മഴപ്പാട്ട് — കേട്ടും തൊട്ടും വായിക്കാം.
+                പറവകൾ പാറി, പൂവ് ചിരിച്ചു, മാനത്ത് പട്ടം, പിറന്നാൾ സമ്മാനം, പെയ്യട്ടങ്ങനെ പെയ്യട്ടെ!
               </p>
               {showEnglishHelper && (
                 <p className="text-xs text-[#647368] font-ui pt-1">
-                  Stories &amp; Rhymes · 4 interactive books
+                  Samagra SCERT Class 1 · 5 interactive units
                 </p>
               )}
             </div>

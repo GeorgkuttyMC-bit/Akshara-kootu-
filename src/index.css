@@ -2,8 +2,9 @@
 
 @layer base {
   :root {
-    --font-ml: "Noto Sans Malayalam", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    --font-ui: "Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+    --font-ml: "Noto Sans Malayalam", "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-hi: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-ui: "Plus Jakarta Sans", "Noto Sans Malayalam", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
   }
 
   html {
@@ -25,6 +26,10 @@
 
 .font-ml {
   font-family: var(--font-ml);
+}
+
+.font-hi {
+  font-family: var(--font-hi);
 }
 
 .font-ui {

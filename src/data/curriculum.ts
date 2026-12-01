@@ -75,10 +75,10 @@ export interface StoryItem {
 export const STORIES: StoryItem[] = [
   {
     id: 'birds',
-    unitLabel: 'പാഠം 1 · പറവ പാറി',
-    titleMl: 'കൂട് എവിടെ?',
-    titleEn: 'Where is the Nest?',
-    subtitleMl: 'കുഞ്ഞിക്കോഴിയും തത്തയും കൂട്ടുകാരും',
+    unitLabel: 'യൂണിറ്റ് 1 · പറവകൾ പാറി (Samagra SCERT)',
+    titleMl: 'പറവകൾ പാറി',
+    titleEn: 'Paravakal Paari (Birds Flew)',
+    subtitleMl: 'കുഞ്ഞിക്കോഴിയും പച്ചത്തത്തയും കൂടും',
     image: IMAGES.storyBirds,
     imageAlt: 'Little yellow chick looking up at a green parrot beside a nest in a mango tree',
     pages: [
@@ -120,27 +120,13 @@ export const STORIES: StoryItem[] = [
               { ml: 'എവിടെ?', tr: 'Evide?', en: 'Where?' },
             ],
           },
-        ],
-      },
-      {
-        lines: [
           {
-            ml: 'അതാ ആ മരത്തിൽ!',
-            tr: 'Atha aa marathil!',
-            en: 'There, in that tree!',
+            ml: 'അതാ ആ മരത്തിൽ! ആ പനയിൽ!',
+            tr: 'Atha aa marathil! Aa panayil!',
+            en: 'There, in that tree! On that palm tree!',
             words: [
               { ml: 'അതാ', tr: 'Atha', en: 'There' },
-              { ml: 'ആ', tr: 'Aa', en: 'That' },
               { ml: 'മരത്തിൽ', tr: 'Marathil', en: 'In the tree' },
-            ],
-          },
-          {
-            ml: 'തത്തേ, നിന്റെ കൂട് എവിടെ? ആ പനയിൽ.',
-            tr: 'Thathe, ninte koodu evide? Aa panayil.',
-            en: 'Parrot, where is your nest? On that palm tree.',
-            words: [
-              { ml: 'തത്തേ', tr: 'Thathe', en: 'Parrot' },
-              { ml: 'കൂട്', tr: 'Koodu', en: 'Nest' },
               { ml: 'പനയിൽ', tr: 'Panayil', en: 'On the palm tree' },
             ],
           },
@@ -149,11 +135,12 @@ export const STORIES: StoryItem[] = [
       {
         lines: [
           {
-            ml: 'പറവകൾ പാറിപ്പറന്നു.',
-            tr: 'Paravakal paaripparannu.',
-            en: 'The birds flew high and free.',
+            ml: 'പറവകൾ മാനത്ത് പാറിപ്പറന്നു.',
+            tr: 'Paravakal maanathu paaripparannu.',
+            en: 'The birds flew high in the sky.',
             words: [
               { ml: 'പറവകൾ', tr: 'Paravakal', en: 'Birds' },
+              { ml: 'മാനത്ത്', tr: 'Maanathu', en: 'In the sky' },
               { ml: 'പാറിപ്പറന്നു', tr: 'Paaripparannu', en: 'Flew around' },
             ],
           },
@@ -184,24 +171,35 @@ export const STORIES: StoryItem[] = [
     },
   },
   {
-    id: 'home',
-    unitLabel: 'പാഠം 2 · വീടും അടുക്കളയും',
-    titleMl: 'വീടിനുള്ളിൽ',
-    titleEn: 'Inside the Home',
-    subtitleMl: 'മേശ, കട്ടിൽ, കസേര, അടുക്കള',
-    image: IMAGES.storyHome,
-    imageAlt: 'Sunlit Kerala traditional home interior with table, chair, bed, lamp, and clay pot',
+    id: 'poovu',
+    unitLabel: 'യൂണിറ്റ് 2 · പൂവ് ചിരിച്ചു (Samagra SCERT)',
+    titleMl: 'പൂവ് ചിരിച്ചു',
+    titleEn: 'Poovu Chirichu (The Flower Smiled)',
+    subtitleMl: 'പൂന്തോട്ടം, പൂവ്, ഇല, പൂമ്പാറ്റ, തുമ്പി',
+    image: IMAGES.sceneYard,
+    imageAlt: 'Lush green Kerala garden with blooming flowers, leaves, and birds',
     pages: [
       {
         lines: [
           {
-            ml: 'കുഞ്ഞിക്കോഴി വീട്ടിനകത്ത് കയറി.',
-            tr: 'Kunjikkozhi veettinakathu kayari.',
-            en: 'The little chick stepped inside the house.',
+            ml: 'പുലർച്ചെ മുറ്റത്ത് ഒരു പൂവ് വിരിഞ്ഞു.',
+            tr: 'Pularche muttathu oru poovu virinju.',
+            en: 'In the morning, a flower bloomed in the yard.',
             words: [
-              { ml: 'കുഞ്ഞിക്കോഴി', tr: 'Kunjikkozhi', en: 'Little chick' },
-              { ml: 'വീട്ടിനകത്ത്', tr: 'Veettinakathu', en: 'Inside the house' },
-              { ml: 'കയറി', tr: 'Kayari', en: 'Entered' },
+              { ml: 'പുലർച്ചെ', tr: 'Pularche', en: 'In the morning' },
+              { ml: 'മുറ്റത്ത്', tr: 'Muttathu', en: 'In the yard' },
+              { ml: 'പൂവ്', tr: 'Poovu', en: 'Flower' },
+              { ml: 'വിരിഞ്ഞു', tr: 'Virinju', en: 'Bloomed' },
+            ],
+          },
+          {
+            ml: 'പച്ചയിലയുടെ ഇടയിൽ പൂവ് ചിരിച്ചു!',
+            tr: 'Pachayilayude idayil poovu chirichu!',
+            en: 'The flower smiled among the green leaves!',
+            words: [
+              { ml: 'പച്ചയിലയുടെ', tr: 'Pachayilayude', en: 'Of the green leaf' },
+              { ml: 'പൂവ്', tr: 'Poovu', en: 'Flower' },
+              { ml: 'ചിരിച്ചു', tr: 'Chirichu', en: 'Smiled' },
             ],
           },
         ],
@@ -209,47 +207,24 @@ export const STORIES: StoryItem[] = [
       {
         lines: [
           {
-            ml: 'മേശ, കട്ടിൽ, കസേര.',
-            tr: 'Mesha, kattil, kasera.',
-            en: 'Table, bed, chair.',
+            ml: 'പൂമ്പാറ്റ പറന്നുവന്നു, തേൻ കുടിച്ചു.',
+            tr: 'Poompaatta parannuvannu, then kudichu.',
+            en: 'A butterfly flew in and sipped nectar.',
             words: [
-              { ml: 'മേശ', tr: 'Mesha', en: 'Table' },
-              { ml: 'കട്ടിൽ', tr: 'Kattil', en: 'Bed' },
-              { ml: 'കസേര', tr: 'Kasera', en: 'Chair' },
+              { ml: 'പൂമ്പാറ്റ', tr: 'Poompaatta', en: 'Butterfly' },
+              { ml: 'പറന്നുവന്നു', tr: 'Parannuvannu', en: 'Flew in' },
+              { ml: 'തേൻ', tr: 'Then', en: 'Nectar / Honey' },
+              { ml: 'കുടിച്ചു', tr: 'Kudichu', en: 'Drank' },
             ],
           },
           {
-            ml: 'മേശപ്പുറത്ത് നല്ല പുസ്തകങ്ങൾ!',
-            tr: 'Meshappurathu nalla pusthakamgal!',
-            en: 'Nice storybooks on top of the table!',
+            ml: 'കുഞ്ഞിതുമ്പിയും കൂട്ടുകാരും പാട്ടുപാടി.',
+            tr: 'Kunjithumbiyum koottukaarum paattupaadi.',
+            en: 'The little dragonfly and friends sang a song.',
             words: [
-              { ml: 'മേശപ്പുറത്ത്', tr: 'Meshappurathu', en: 'On the table' },
-              { ml: 'നല്ല', tr: 'Nalla', en: 'Good' },
-              { ml: 'പുസ്തകങ്ങൾ', tr: 'Pusthakamgal', en: 'Books' },
-            ],
-          },
-        ],
-      },
-      {
-        lines: [
-          {
-            ml: 'അടുക്കളയിൽ എന്തെല്ലാം ഉണ്ട്?',
-            tr: 'Adukkalayil enthellam undu?',
-            en: 'What all is there in the kitchen?',
-            words: [
-              { ml: 'അടുക്കളയിൽ', tr: 'Adukkalayil', en: 'In the kitchen' },
-              { ml: 'എന്തെല്ലാം', tr: 'Enthellam', en: 'What all' },
-              { ml: 'ഉണ്ട്?', tr: 'Undu?', en: 'Is there?' },
-            ],
-          },
-          {
-            ml: 'കലം, ഗ്ലാസ്, പാത്രം.',
-            tr: 'Kalam, glass, paathram.',
-            en: 'Clay pot, glass, vessel.',
-            words: [
-              { ml: 'കലം', tr: 'Kalam', en: 'Clay pot' },
-              { ml: 'ഗ്ലാസ്', tr: 'Glass', en: 'Glass' },
-              { ml: 'പാത്രം', tr: 'Paathram', en: 'Vessel' },
+              { ml: 'കുഞ്ഞിതുമ്പിയും', tr: 'Kunjithumbiyum', en: 'Little dragonfly too' },
+              { ml: 'കൂട്ടുകാരും', tr: 'Koottukaarum', en: 'Friends too' },
+              { ml: 'പാട്ടുപാടി', tr: 'Paattupaadi', en: 'Sang a song' },
             ],
           },
         ],
@@ -257,60 +232,149 @@ export const STORIES: StoryItem[] = [
       {
         lines: [
           {
-            ml: 'എന്റെ വീട് എത്ര സുന്ദരമാണ്!',
-            tr: 'Ente veedu ethra sundaramaanu!',
-            en: 'How lovely my home is!',
+            ml: 'പൂന്തോട്ടം കാണാൻ എത്ര ഭംഗിയാണ്!',
+            tr: 'Poonthottam kaanaan ethra bhangiyaanu!',
+            en: 'How pretty the flower garden looks!',
             words: [
-              { ml: 'എന്റെ', tr: 'Ente', en: 'My' },
-              { ml: 'വീട്', tr: 'Veedu', en: 'Home' },
-              { ml: 'സുന്ദരമാണ്', tr: 'Sundaramaanu', en: 'Is beautiful' },
+              { ml: 'പൂന്തോട്ടം', tr: 'Poonthottam', en: 'Flower garden' },
+              { ml: 'കാണാൻ', tr: 'Kaanaan', en: 'To see' },
+              { ml: 'ഭംഗിയാണ്', tr: 'Bhangiyaanu', en: 'Is beautiful' },
             ],
           },
         ],
       },
     ],
     question: {
-      promptMl: 'പുസ്തകങ്ങൾ എവിടെയാണ് ഇരിക്കുന്നത്?',
-      promptTr: 'Pusthakamgal evideyaanu irikkunnathu?',
-      promptEn: 'Where are the storybooks placed?',
-      spokenMl: 'പുസ്തകങ്ങൾ എവിടെയാണ് ഇരിക്കുന്നത്?',
-      answer: 'മേശപ്പുറത്ത്',
+      promptMl: 'പൂവിൽ നിന്ന് തേൻ കുടിച്ചത് ആരാണ്?',
+      promptTr: 'Poovil ninnu then kudichathu aaraanu?',
+      promptEn: 'Who sipped nectar from the smiling flower?',
+      spokenMl: 'പൂവിൽ നിന്ന് തേൻ കുടിച്ചത് ആരാണ്?',
+      answer: 'പൂമ്പാറ്റ',
       options: [
-        { ml: 'മേശപ്പുറത്ത്', tr: 'Meshappurathu', en: 'On the table' },
-        { ml: 'മരത്തിൽ', tr: 'Marathil', en: 'In the tree' },
-        { ml: 'മഴയിൽ', tr: 'Mazhayil', en: 'In the rain' },
+        { ml: 'പൂമ്പാറ്റ', tr: 'Poompaatta', en: 'Butterfly' },
+        { ml: 'ആന', tr: 'Aana', en: 'Elephant' },
+        { ml: 'മേശ', tr: 'Mesha', en: 'Table' },
+      ],
+    },
+  },
+  {
+    id: 'pattam',
+    unitLabel: 'യൂണിറ്റ് 3 · മാനത്ത് പട്ടം (Samagra SCERT)',
+    titleMl: 'മാനത്ത് പട്ടം',
+    titleEn: 'Manathu Pattam (Kite in the Sky)',
+    subtitleMl: 'മാനവും കാറ്റും വർണ്ണപ്പട്ടവും',
+    image: IMAGES.heroNest,
+    imageAlt: 'Sunny Kerala courtyard under a bright blue sky with palm trees',
+    pages: [
+      {
+        lines: [
+          {
+            ml: 'നീലമാനത്ത് അതാ ഒരു വർണ്ണപ്പട്ടം!',
+            tr: 'Neelamaanathu atha oru varnappattam!',
+            en: 'Look, a colourful kite in the blue sky!',
+            words: [
+              { ml: 'നീലമാനത്ത്', tr: 'Neelamaanathu', en: 'In the blue sky' },
+              { ml: 'അതാ', tr: 'Atha', en: 'Look there' },
+              { ml: 'വർണ്ണപ്പട്ടം', tr: 'Varnappattam', en: 'Colourful kite' },
+            ],
+          },
+          {
+            ml: 'കാറ്റ് വീശി, പട്ടം ഉയർന്നു പറന്നു.',
+            tr: 'Kaattu veeshi, pattam uyarnnu parannu.',
+            en: 'The wind blew and the kite flew high.',
+            words: [
+              { ml: 'കാറ്റ്', tr: 'Kaattu', en: 'Wind' },
+              { ml: 'വീശി', tr: 'Veeshi', en: 'Blew' },
+              { ml: 'പട്ടം', tr: 'Pattam', en: 'Kite' },
+              { ml: 'പറന്നു', tr: 'Parannu', en: 'Flew' },
+            ],
+          },
+        ],
+      },
+      {
+        lines: [
+          {
+            ml: 'ചുവപ്പും മഞ്ഞയും നീലയും വാലുള്ള പട്ടം!',
+            tr: 'Chuvappum manjayum neelayum vaalulla pattam!',
+            en: 'A kite with a red, yellow, and blue tail!',
+            words: [
+              { ml: 'ചുവപ്പും', tr: 'Chuvappum', en: 'Red' },
+              { ml: 'മഞ്ഞയും', tr: 'Manjayum', en: 'Yellow' },
+              { ml: 'നീലയും', tr: 'Neelayum', en: 'Blue' },
+              { ml: 'പട്ടം', tr: 'Pattam', en: 'Kite' },
+            ],
+          },
+          {
+            ml: 'കുട്ടികൾ കൈയടിച്ച് ആർത്തുവിളിച്ചു!',
+            tr: 'Kuttikal kaiyadichu aarthuvilichu!',
+            en: 'The children clapped and cheered!',
+            words: [
+              { ml: 'കുട്ടികൾ', tr: 'Kuttikal', en: 'Children' },
+              { ml: 'കൈയടിച്ച്', tr: 'Kaiyadichu', en: 'Clapping hands' },
+              { ml: 'ആർത്തുവിളിച്ചു', tr: 'Aarthuvilichu', en: 'Cheered happily' },
+            ],
+          },
+        ],
+      },
+      {
+        lines: [
+          {
+            ml: 'പട്ടമേ പട്ടമേ, മേഘത്തെ തൊടുമോ?',
+            tr: 'Pattame pattame, meghathe thodumo?',
+            en: 'O kite, O kite, will you touch the clouds?',
+            words: [
+              { ml: 'പട്ടമേ', tr: 'Pattame', en: 'O kite' },
+              { ml: 'മേഘത്തെ', tr: 'Meghathe', en: 'The cloud' },
+              { ml: 'തൊടുമോ?', tr: 'Thodumo?', en: 'Will you touch?' },
+            ],
+          },
+        ],
+      },
+    ],
+    question: {
+      promptMl: 'നീലമാനത്ത് ഉയർന്നു പറന്നത് എന്താണ്?',
+      promptTr: 'Neelamaanathu uyarnnu parannathu enthaanu?',
+      promptEn: 'What flew high in the blue sky?',
+      spokenMl: 'നീലമാനത്ത് ഉയർന്നു പറന്നത് എന്താണ്?',
+      answer: 'വർണ്ണപ്പട്ടം',
+      options: [
+        { ml: 'വർണ്ണപ്പട്ടം', tr: 'Varnappattam', en: 'Colourful kite' },
+        { ml: 'കസേര', tr: 'Kasera', en: 'Chair' },
+        { ml: 'കലം', tr: 'Kalam', en: 'Clay pot' },
       ],
     },
   },
   {
     id: 'family',
-    unitLabel: 'പാഠം 3 · സ്നേഹമുള്ള വീട്ടുകാർ',
-    titleMl: 'സ്നേഹമുള്ള വീട്ടുകാർ',
-    titleEn: 'Loving Family',
-    subtitleMl: 'അച്ഛൻ, അമ്മ, അമ്മൂമ്മ, ചേട്ടൻ, ചേച്ചി',
+    unitLabel: 'യൂണിറ്റ് 4 · പിറന്നാൾ സമ്മാനം (Samagra SCERT)',
+    titleMl: 'പിറന്നാൾ സമ്മാനം',
+    titleEn: 'Pirannal Sammanam (Birthday Gift)',
+    subtitleMl: 'സ്നേഹമുള്ള വീട്ടുകാരും പിറന്നാൾ സമ്മാനവും',
     image: IMAGES.storyFamily,
-    imageAlt: 'Loving Kerala family gathered on a wooden veranda handing a storybook to a child',
+    imageAlt: 'Loving Kerala family gathered on a wooden veranda handing a birthday storybook gift to a child',
     pages: [
       {
         lines: [
           {
-            ml: 'അച്ഛൻ, അമ്മ, അമ്മൂമ്മ.',
-            tr: 'Achan, amma, ammoomma.',
-            en: 'Father, mother, grandmother.',
+            ml: 'ഇന്ന് എന്റെ പിറന്നാളാണ്!',
+            tr: 'Innu ente pirannaalaanu!',
+            en: 'Today is my birthday!',
+            words: [
+              { ml: 'ഇന്ന്', tr: 'Innu', en: 'Today' },
+              { ml: 'എന്റെ', tr: 'Ente', en: 'My' },
+              { ml: 'പിറന്നാളാണ്', tr: 'Pirannaalaanu', en: 'Is birthday' },
+            ],
+          },
+          {
+            ml: 'അച്ഛൻ, അമ്മ, അമ്മൂമ്മ, ചേട്ടൻ, ചേച്ചി എല്ലാവരും ഉണ്ട്.',
+            tr: 'Achan, amma, ammoomma, chettan, chechi ellavarum undu.',
+            en: 'Father, mother, grandmother, brother and sister are all here.',
             words: [
               { ml: 'അച്ഛൻ', tr: 'Achan', en: 'Father' },
               { ml: 'അമ്മ', tr: 'Amma', en: 'Mother' },
               { ml: 'അമ്മൂമ്മ', tr: 'Ammoomma', en: 'Grandmother' },
-            ],
-          },
-          {
-            ml: 'ചേട്ടൻ, ചേച്ചി, പിന്നെ ഞാനും!',
-            tr: 'Chettan, chechi, pinne njaanum!',
-            en: 'Elder brother, elder sister, and me too!',
-            words: [
-              { ml: 'ചേട്ടൻ', tr: 'Chettan', en: 'Elder brother' },
-              { ml: 'ചേച്ചി', tr: 'Chechi', en: 'Elder sister' },
-              { ml: 'ഞാനും', tr: 'Njaanum', en: 'And me' },
+              { ml: 'ചേട്ടൻ', tr: 'Chettan', en: 'Brother' },
+              { ml: 'ചേച്ചി', tr: 'Chechi', en: 'Sister' },
             ],
           },
         ],
@@ -318,47 +382,24 @@ export const STORIES: StoryItem[] = [
       {
         lines: [
           {
-            ml: 'അമ്മ കഥപ്പുസ്തകം വാങ്ങിത്തരും.',
-            tr: 'Amma kathappusthakam vaangitharum.',
-            en: 'Mother buys me storybooks.',
+            ml: 'അമ്മ എനിക്ക് നല്ലൊരു കഥപ്പുസ്തകം സമ്മാനം തന്നു.',
+            tr: 'Amma enikku nalloru kathappusthakam sammaanam thannu.',
+            en: 'Mother gave me a lovely storybook as a gift.',
             words: [
               { ml: 'അമ്മ', tr: 'Amma', en: 'Mother' },
               { ml: 'കഥപ്പുസ്തകം', tr: 'Kathappusthakam', en: 'Storybook' },
-              { ml: 'വാങ്ങിത്തരും', tr: 'Vaangitharum', en: 'Will buy for me' },
+              { ml: 'സമ്മാനം', tr: 'Sammaanam', en: 'Gift' },
+              { ml: 'തന്നു', tr: 'Thannu', en: 'Gave' },
             ],
           },
           {
-            ml: 'അച്ഛൻ സ്കൂളിൽ കൊണ്ടുപോകും.',
-            tr: 'Achan schoolil kondupokum.',
-            en: 'Father takes me to school.',
-            words: [
-              { ml: 'അച്ഛൻ', tr: 'Achan', en: 'Father' },
-              { ml: 'സ്കൂളിൽ', tr: 'Schoolil', en: 'To school' },
-              { ml: 'കൊണ്ടുപോകും', tr: 'Kondupokum', en: 'Will take' },
-            ],
-          },
-        ],
-      },
-      {
-        lines: [
-          {
-            ml: 'അമ്മൂമ്മ രാത്രി കഥകൾ പറയും.',
-            tr: 'Ammoomma raathri kathakal parayum.',
-            en: 'Grandmother tells bedtime stories.',
+            ml: 'അമ്മൂമ്മ മധുരമുള്ള പായസം ഉണ്ടാക്കി.',
+            tr: 'Ammoomma madhuramulla paayasam undaakki.',
+            en: 'Grandmother made sweet payasam.',
             words: [
               { ml: 'അമ്മൂമ്മ', tr: 'Ammoomma', en: 'Grandmother' },
-              { ml: 'കഥകൾ', tr: 'Kathakal', en: 'Stories' },
-              { ml: 'പറയും', tr: 'Parayum', en: 'Will tell' },
-            ],
-          },
-          {
-            ml: 'ചേച്ചിയും ചേട്ടനും കൂടെ കളിക്കും.',
-            tr: 'Chechiyum chettanum koode kalikkum.',
-            en: 'Sister and brother play along with me.',
-            words: [
-              { ml: 'ചേച്ചിയും', tr: 'Chechiyum', en: 'Sister too' },
-              { ml: 'ചേട്ടനും', tr: 'Chettanum', en: 'Brother too' },
-              { ml: 'കളിക്കും', tr: 'Kalikkum', en: 'Will play' },
+              { ml: 'മധുരമുള്ള', tr: 'Madhuramulla', en: 'Sweet' },
+              { ml: 'പായസം', tr: 'Paayasam', en: 'Payasam' },
             ],
           },
         ],
@@ -366,37 +407,47 @@ export const STORIES: StoryItem[] = [
       {
         lines: [
           {
-            ml: 'നമ്മൾ എല്ലാവരും സ്നേഹത്തോടെ ഇരിക്കും.',
-            tr: 'Nammal ellavarum snehathode irikkum.',
-            en: 'We all live together with love.',
+            ml: 'കൂട്ടുകാർക്കും പായസം പങ്കുവെച്ചു.',
+            tr: 'Koottukaarkkum paayasam pankuvechu.',
+            en: 'We shared payasam with friends too.',
             words: [
-              { ml: 'നമ്മൾ', tr: 'Nammal', en: 'We' },
-              { ml: 'എല്ലാവരും', tr: 'Ellavarum', en: 'Everyone' },
-              { ml: 'സ്നേഹത്തോടെ', tr: 'Snehathode', en: 'With love' },
+              { ml: 'കൂട്ടുകാർക്കും', tr: 'Koottukaarkkum', en: 'With friends too' },
+              { ml: 'പായസം', tr: 'Paayasam', en: 'Payasam' },
+              { ml: 'പങ്കുവെച്ചു', tr: 'Pankuvechu', en: 'Shared' },
+            ],
+          },
+          {
+            ml: 'സ്നേഹമാണ് ഏറ്റവും വലിയ പിറന്നാൾ സമ്മാനം!',
+            tr: 'Snehamaanu ettavum valiya pirannaal sammaanam!',
+            en: 'Love is the greatest birthday gift!',
+            words: [
+              { ml: 'സ്നേഹമാണ്', tr: 'Snehamaanu', en: 'Love is' },
+              { ml: 'വലിയ', tr: 'Valiya', en: 'Greatest' },
+              { ml: 'സമ്മാനം', tr: 'Sammaanam', en: 'Gift' },
             ],
           },
         ],
       },
     ],
     question: {
-      promptMl: 'രാത്രിയിൽ കഥകൾ പറയുന്നത് ആരാണ്?',
-      promptTr: 'Raathriyil kathakal parayunnathu aaraanu?',
-      promptEn: 'Who tells stories at night?',
-      spokenMl: 'രാത്രിയിൽ കഥകൾ പറയുന്നത് ആരാണ്?',
-      answer: 'അമ്മൂമ്മ',
+      promptMl: 'അമ്മ പിറന്നാളിന് എന്ത് സമ്മാനമാണ് നൽകിയത്?',
+      promptTr: 'Amma pirannaalinu enthu sammaanamaanu nalkiyathu?',
+      promptEn: 'What birthday gift did Mother give?',
+      spokenMl: 'അമ്മ പിറന്നാളിന് എന്ത് സമ്മാനമാണ് നൽകിയത്?',
+      answer: 'കഥപ്പുസ്തകം',
       options: [
-        { ml: 'അമ്മൂമ്മ', tr: 'Ammoomma', en: 'Grandmother' },
-        { ml: 'തത്ത', tr: 'Thaththa', en: 'Parrot' },
-        { ml: 'ആന', tr: 'Aana', en: 'Elephant' },
+        { ml: 'കഥപ്പുസ്തകം', tr: 'Kathappusthakam', en: 'Storybook' },
+        { ml: 'മഴ', tr: 'Mazha', en: 'Rain' },
+        { ml: 'പന', tr: 'Pana', en: 'Palm tree' },
       ],
     },
   },
   {
     id: 'rain',
-    unitLabel: 'പാഠം 4 · മഴപ്പാട്ട്',
-    titleMl: 'പെയ്യട്ടെ മഴ',
-    titleEn: 'Let the Rain Fall',
-    subtitleMl: 'മഴ, ഇല, ആന, തത്ത, കടലാസ് തോണി',
+    unitLabel: 'യൂണിറ്റ് 7 · പെയ്യട്ടങ്ങനെ പെയ്യട്ടെ (Samagra SCERT)',
+    titleMl: 'പെയ്യട്ടങ്ങനെ പെയ്യട്ടെ',
+    titleEn: 'Peyyattangane Peyyatte (Let It Rain)',
+    subtitleMl: 'മഴപ്പാട്ടും തവളയും കടലാസ് തോണിയും',
     image: IMAGES.storyRain,
     imageAlt: 'Kerala monsoon rain falling on banana leaves with a baby elephant, parrot, and paper boats',
     hasRainAudio: true,
@@ -404,12 +455,12 @@ export const STORIES: StoryItem[] = [
       {
         lines: [
           {
-            ml: 'പെയ്യട്ടെ അങ്ങനെ പെയ്യട്ടെ!',
-            tr: 'Peyyatte angane peyyatte!',
+            ml: 'പെയ്യട്ടങ്ങനെ പെയ്യട്ടെ!',
+            tr: 'Peyyattangane peyyatte!',
             en: 'Let it rain, let it pour!',
             words: [
-              { ml: 'പെയ്യട്ടെ', tr: 'Peyyatte', en: 'Let it rain' },
-              { ml: 'അങ്ങനെ', tr: 'Angane', en: 'Just like that' },
+              { ml: 'പെയ്യട്ടങ്ങനെ', tr: 'Peyyattangane', en: 'Let it pour on' },
+              { ml: 'പെയ്യട്ടെ!', tr: 'Peyyatte!', en: 'Let it rain!' },
             ],
           },
           {
@@ -428,7 +479,7 @@ export const STORIES: StoryItem[] = [
           {
             ml: 'പച്ചയിലയിൽ തുള്ളികൾ തിളങ്ങി.',
             tr: 'Pachayilayil thullikal thilangi.',
-            en: 'Drops sparkled on the green leaf.',
+            en: 'Drops sparkled on the green banana leaf.',
             words: [
               { ml: 'പച്ചയിലയിൽ', tr: 'Pachayilayil', en: 'On the green leaf' },
               { ml: 'തുള്ളികൾ', tr: 'Thullikal', en: 'Drops' },
@@ -436,13 +487,14 @@ export const STORIES: StoryItem[] = [
             ],
           },
           {
-            ml: 'തത്ത ഇലയുടെ താഴെ ഒളിച്ചു.',
-            tr: 'Thaththa ilayude thaazhe olichu.',
-            en: 'The parrot hid beneath the leaf.',
+            ml: 'തവളയും തുമ്പിയും മഴയിൽ തുള്ളിച്ചാടി.',
+            tr: 'Thavalayum thumbiyum mazhayil thullichaadi.',
+            en: 'The frog and dragonfly danced in the rain.',
             words: [
-              { ml: 'തത്ത', tr: 'Thaththa', en: 'Parrot' },
-              { ml: 'ഇലയുടെ', tr: 'Ilayude', en: 'Of the leaf' },
-              { ml: 'താഴെ', tr: 'Thaazhe', en: 'Beneath' },
+              { ml: 'തവളയും', tr: 'Thavalayum', en: 'Frog too' },
+              { ml: 'തുമ്പിയും', tr: 'Thumbiyum', en: 'Dragonfly too' },
+              { ml: 'മഴയിൽ', tr: 'Mazhayil', en: 'In the rain' },
+              { ml: 'തുള്ളിച്ചാടി', tr: 'Thullichaadi', en: 'Hopped joyfully' },
             ],
           },
         ],
@@ -467,20 +519,6 @@ export const STORIES: StoryItem[] = [
               { ml: 'കടലാസ്', tr: 'Kadalaas', en: 'Paper' },
               { ml: 'തോണി', tr: 'Thoni', en: 'Boat' },
               { ml: 'ഒഴുകിപ്പോയി', tr: 'Ozhukippoyi', en: 'Floated away' },
-            ],
-          },
-        ],
-      },
-      {
-        lines: [
-          {
-            ml: 'മഴ വന്നു, കുളിര് വന്നു!',
-            tr: 'Mazha vannu, kuliru vannu!',
-            en: 'Rain came, cool breeze came!',
-            words: [
-              { ml: 'മഴ', tr: 'Mazha', en: 'Rain' },
-              { ml: 'വന്നു', tr: 'Vannu', en: 'Came' },
-              { ml: 'കുളിര്', tr: 'Kuliru', en: 'Coolness' },
             ],
           },
         ],

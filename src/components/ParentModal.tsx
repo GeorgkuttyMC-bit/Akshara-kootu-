@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import { Cast, CheckCircle2, RotateCcw, Volume2, X } from 'lucide-react';
 import { LETTERS, STORIES, WORLD_SCENES } from '../data/curriculum';
-import { getMalayalamVoiceName, hasMalayalamVoice, speakMalayalam } from '../utils/audio';
+import {
+  ENGLISH_CURRICULUM,
+  HINDI_CURRICULUM,
+  MATHS_NUMBERS,
+} from '../data/subjects';
+import {
+  getVoiceNameForLang,
+  hasVoiceForLang,
+  speakText,
+} from '../utils/audio';
 
 interface ParentModalProps {
   isOpen: boolean;
@@ -14,6 +23,7 @@ interface ParentModalProps {
   onChangeSpeechRate: (r: number) => void;
   completedStories: string[];
   practicedLetters: string[];
+  practicedNumbers: number[];
   discoveredWords: string[];
   stars: number;
   onResetProgress: () => void;
@@ -31,6 +41,7 @@ export function ParentModal({
   onChangeSpeechRate,
   completedStories,
   practicedLetters,
+  practicedNumbers,
   discoveredWords,
   stars,
   onResetProgress,
@@ -40,9 +51,22 @@ export function ParentModal({
 
   if (!isOpen) return null;
 
-  const mlVoiceAvailable = hasMalayalamVoice();
-  const mlVoiceName = getMalayalamVoiceName();
-  const totalWorldWords = WORLD_SCENES.reduce((acc, s) => acc + s.hotspots.length, 0);
+  const mlVoice = hasVoiceForLang('ml-IN');
+  const hiVoice = hasVoiceForLang('hi-IN');
+  const enVoice = hasVoiceForLang('en-IN');
+
+  const totalStories =
+    STORIES.length +
+    ENGLISH_CURRICULUM.stories.length +
+    HINDI_CURRICULUM.stories.length;
+  const totalLetters =
+    LETTERS.length +
+    ENGLISH_CURRICULUM.letters.length +
+    HINDI_CURRICULUM.letters.length;
+  const totalWorldWords =
+    WORLD_SCENES.reduce((acc, s) => acc + s.hotspots.length, 0) +
+    ENGLISH_CURRICULUM.scenes.reduce((acc, s) => acc + s.hotspots.length, 0) +
+    HINDI_CURRICULUM.scenes.reduce((acc, s) => acc + s.hotspots.length, 0);
 
   return (
     <div
@@ -55,14 +79,13 @@ export function ParentModal({
       }}
     >
       <div className="bg-white border border-[#DCE2DC] rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-xl font-ui">
-        {/* Header */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#ECEFE9]">
           <div>
             <h2 id="parent-modal-title" className="text-xl font-bold text-[#142018]">
               രക്ഷിതാക്കൾക്ക് · Grown-Up Corner
             </h2>
             <p className="text-sm text-[#546358] mt-0.5">
-              Customize reading helpers, pace, and track Class 1 practice progress.
+              Customize helpers, pace, Smart TV casting, and track progress across Malayalam, English, Hindi &amp; Maths.
             </p>
           </div>
           <button
@@ -75,31 +98,37 @@ export function ParentModal({
           </button>
         </div>
 
-        {/* Progress Overview */}
+        {/* All-Subjects Progress Overview */}
         <div className="space-y-2.5">
-          <h3 className="text-sm font-bold text-[#142018]">Learning Progress</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3.5 rounded-2xl bg-[#F7FAF7] border border-[#E3ECE4]">
+          <h3 className="text-sm font-bold text-[#142018]">Class 1 Progress</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div className="p-3 rounded-2xl bg-[#F7FAF7] border border-[#E3ECE4]">
               <p className="text-xs text-[#546358]">Stories</p>
-              <p className="text-xl font-bold text-[#15803D] tabular-nums mt-0.5">
-                {completedStories.length}/{STORIES.length}
+              <p className="text-lg font-bold text-[#15803D] tabular-nums mt-0.5">
+                {completedStories.length}/{totalStories}
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#F7FAF7] border border-[#E3ECE4]">
+            <div className="p-3 rounded-2xl bg-[#F7FAF7] border border-[#E3ECE4]">
               <p className="text-xs text-[#546358]">Letters</p>
-              <p className="text-xl font-bold text-[#15803D] tabular-nums mt-0.5">
-                {practicedLetters.length}/{LETTERS.length}
+              <p className="text-lg font-bold text-[#15803D] tabular-nums mt-0.5">
+                {practicedLetters.length}/{totalLetters}
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#F7FAF7] border border-[#E3ECE4]">
-              <p className="text-xs text-[#546358]">Picture Words</p>
-              <p className="text-xl font-bold text-[#0284C7] tabular-nums mt-0.5">
+            <div className="p-3 rounded-2xl bg-[#F7FAF7] border border-[#E3ECE4]">
+              <p className="text-xs text-[#546358]">Numbers</p>
+              <p className="text-lg font-bold text-[#15803D] tabular-nums mt-0.5">
+                {practicedNumbers.length}/{MATHS_NUMBERS.length}
+              </p>
+            </div>
+            <div className="p-3 rounded-2xl bg-[#F7FAF7] border border-[#E3ECE4]">
+              <p className="text-xs text-[#546358]">Pictures</p>
+              <p className="text-lg font-bold text-[#0284C7] tabular-nums mt-0.5">
                 {discoveredWords.length}/{totalWorldWords}
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A]">
-              <p className="text-xs text-[#92400E]">Stars Earned</p>
-              <p className="text-xl font-bold text-[#B45309] tabular-nums mt-0.5">
+            <div className="p-3 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] col-span-2 sm:col-span-1">
+              <p className="text-xs text-[#92400E]">Stars</p>
+              <p className="text-lg font-bold text-[#B45309] tabular-nums mt-0.5">
                 {stars}
               </p>
             </div>
@@ -117,7 +146,7 @@ export function ParentModal({
                 English &amp; Phonetic Reading Helper
               </p>
               <p className="text-xs text-[#5A685E] mt-0.5">
-                Show phonetic pronunciation &amp; English meanings below Malayalam lines. Turn off for full Malayalam immersion.
+                Malayalam mother-tongue explanations are always shown in English, Hindi, and Maths. Turn this on for extra English &amp; phonetic cues.
               </p>
             </div>
             <button
@@ -139,7 +168,7 @@ export function ParentModal({
 
           {/* Difficulty Mode */}
           <div className="p-4 rounded-2xl bg-[#FAFAF7] border border-[#E6EAE5] space-y-2.5">
-            <p className="text-sm font-semibold text-[#142018]">Word Game Difficulty</p>
+            <p className="text-sm font-semibold text-[#142018]">Quiz &amp; Maths Difficulty</p>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -150,7 +179,7 @@ export function ParentModal({
                     : 'bg-white border-[#DCE2DC] text-[#475449]'
                 }`}
               >
-                Beginner (Core words)
+                Beginner (Core words &amp; 1–10)
               </button>
               <button
                 type="button"
@@ -161,26 +190,14 @@ export function ParentModal({
                     : 'bg-white border-[#DCE2DC] text-[#475449]'
                 }`}
               >
-                Reader (All Class 1 words)
+                Reader (All words &amp; 1–20)
               </button>
             </div>
           </div>
 
-          {/* Speech Speed & Malayalam Voice Test */}
+          {/* Speech Speed & Multi-Language Voice Test */}
           <div className="p-4 rounded-2xl bg-[#FAFAF7] border border-[#E6EAE5] space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-[#142018]">Read-Aloud Pace</p>
-              <button
-                type="button"
-                onClick={() =>
-                  speakMalayalam('അമ്മ. ആന. ഇല. കുഞ്ഞിക്കോഴി.', speechRate)
-                }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0369A1] bg-[#E0F2FE] hover:bg-[#BAE6FD] rounded-lg whitespace-nowrap cursor-pointer"
-              >
-                <Volume2 className="w-3.5 h-3.5" />
-                <span>Test Malayalam Voice</span>
-              </button>
-            </div>
+            <p className="text-sm font-semibold text-[#142018]">Read-Aloud Pace &amp; Voice Test</p>
 
             <div className="grid grid-cols-3 gap-2">
               {[
@@ -203,16 +220,41 @@ export function ParentModal({
               ))}
             </div>
 
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => speakText('അമ്മ. ആന. ഇല.', 'ml-IN', speechRate)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0369A1] bg-[#E0F2FE] hover:bg-[#BAE6FD] rounded-lg whitespace-nowrap cursor-pointer"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>Test മലയാളം</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => speakText('Apple. Ball. Welcome to Class One!', 'en-IN', speechRate)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0369A1] bg-[#E0F2FE] hover:bg-[#BAE6FD] rounded-lg whitespace-nowrap cursor-pointer"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>Test English</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => speakText('अनार। आम। कमल।', 'hi-IN', speechRate)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0369A1] bg-[#E0F2FE] hover:bg-[#BAE6FD] rounded-lg whitespace-nowrap cursor-pointer"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>Test हिन्दी</span>
+              </button>
+            </div>
+
             <div className="text-xs text-[#546358] flex items-start gap-2 pt-1">
               <CheckCircle2
                 className={`w-4 h-4 shrink-0 mt-0.5 ${
-                  mlVoiceAvailable ? 'text-[#15803D]' : 'text-[#D97706]'
+                  mlVoice && hiVoice && enVoice ? 'text-[#15803D]' : 'text-[#D97706]'
                 }`}
               />
               <span>
-                {mlVoiceAvailable
-                  ? `Malayalam browser voice detected: ${mlVoiceName}.`
-                  : 'Malayalam (ml-IN) voice was not automatically detected on this browser. Speech still attempts ml-IN, or enable Malayalam TTS in your device accessibility settings for clearest audio.'}
+                Voices detected: Malayalam ({mlVoice ? getVoiceNameForLang('ml-IN') : 'system fallback'}), Hindi ({hiVoice ? getVoiceNameForLang('hi-IN') : 'system fallback'}), English ({enVoice ? 'ready' : 'system fallback'}).
               </span>
             </div>
           </div>
@@ -254,7 +296,9 @@ export function ParentModal({
             </button>
           ) : (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-[#991B1B]">Clear all stars &amp; progress?</span>
+              <span className="text-xs font-semibold text-[#991B1B]">
+                Clear all stars &amp; progress?
+              </span>
               <button
                 type="button"
                 onClick={() => {
