@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, RotateCcw, Volume2, X } from 'lucide-react';
+import { Cast, CheckCircle2, RotateCcw, Volume2, X } from 'lucide-react';
 import { LETTERS, STORIES, WORLD_SCENES } from '../data/curriculum';
 import { getMalayalamVoiceName, hasMalayalamVoice, speakMalayalam } from '../utils/audio';
 
@@ -17,6 +17,7 @@ interface ParentModalProps {
   discoveredWords: string[];
   stars: number;
   onResetProgress: () => void;
+  onOpenCastModal: () => void;
 }
 
 export function ParentModal({
@@ -33,6 +34,7 @@ export function ParentModal({
   discoveredWords,
   stars,
   onResetProgress,
+  onOpenCastModal,
 }: ParentModalProps) {
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -213,6 +215,29 @@ export function ParentModal({
                   : 'Malayalam (ml-IN) voice was not automatically detected on this browser. Speech still attempts ml-IN, or enable Malayalam TTS in your device accessibility settings for clearest audio.'}
               </span>
             </div>
+          </div>
+
+          {/* Smart TV Cast Launcher */}
+          <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#F7FAF7] border border-[#DCE8DD]">
+            <div>
+              <p className="text-sm font-semibold text-[#142018]">
+                Cast to Smart TV
+              </p>
+              <p className="text-xs text-[#5A685E] mt-0.5">
+                Cast to Chromecast / Google TV, enable Fullscreen TV Mode, or open via Smart TV QR code.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenCastModal();
+              }}
+              className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            >
+              <Cast className="w-4 h-4 shrink-0" />
+              <span>Cast to TV</span>
+            </button>
           </div>
         </div>
 

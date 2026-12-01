@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Compass, Gamepad2, PenTool, Volume2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Cast, Compass, Gamepad2, PenTool, Volume2 } from 'lucide-react';
 import { IMAGES, LETTERS, STORIES } from '../data/curriculum';
 import { playTapChime, speakMalayalam } from '../utils/audio';
 import { StorybookIllustration } from './StorybookIllustration';
@@ -11,7 +11,9 @@ interface HomeHubProps {
   practicedLetters: string[];
   discoveredWordsCount: number;
   stars: number;
+  isCasting: boolean;
   onNavigate: (tab: ActiveTab) => void;
+  onOpenCast: () => void;
 }
 
 export function HomeHub({
@@ -21,7 +23,9 @@ export function HomeHub({
   practicedLetters,
   discoveredWordsCount,
   stars,
+  isCasting,
   onNavigate,
+  onOpenCast,
 }: HomeHubProps) {
   const handleStart = (tab: ActiveTab, spokenLabel?: string) => {
     playTapChime();
@@ -75,6 +79,22 @@ export function HomeHub({
               >
                 <Volume2 className="w-5 h-5 shrink-0" />
                 <span>കേൾക്കാം</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playTapChime();
+                  onOpenCast();
+                }}
+                className={`inline-flex items-center justify-center gap-2 min-h-[52px] px-5 py-3.5 text-base font-bold rounded-2xl border transition-all active:scale-[0.98] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D] ${
+                  isCasting
+                    ? 'bg-[#EAF5ED] border-[#15803D] text-[#14532D]'
+                    : 'bg-white hover:bg-[#F3F6F2] border-[#DCE2DC] text-[#28352B]'
+                }`}
+              >
+                <Cast className="w-5 h-5 shrink-0" />
+                <span>{isCasting ? 'ടിവിയിൽ സജീവം' : 'ടിവിയിൽ കാണാം'}</span>
               </button>
             </div>
 

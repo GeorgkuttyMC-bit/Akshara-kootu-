@@ -35,6 +35,17 @@
   text-wrap: balance;
 }
 
+/* Living-room Smart TV Big-Screen Mode */
+html.tv-mode {
+  font-size: 118%;
+}
+
+html.tv-mode button:focus-visible,
+html.tv-mode a:focus-visible {
+  outline: 3px solid #D97706;
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
